@@ -7,27 +7,33 @@ I build full-stack products with LLM features built in, and I'm specializing in 
 - Research fellow at LDTT (Laboratory of Development and Technology Transfer, FURB)
 - English: professional working proficiency (reading, writing and technical communication)
 
-## Current work: MovSegura, NR-01 Psychosocial Risk Module
+## Featured project: VINCE maker
 
-An occupational health and safety platform module for Brazil's NR-01 regulation: psychosocial risk assessment (AEP/DRPS), employee surveys, risk matrix, action plans and compliance reports. It is split into three services:
+A management platform for a 3D printing business that I design and build end to end. A pricing engine sits at the center, and filament inventory, products, orders, finances and a public storefront are built around it.
 
-| Service | Stack |
-| --- | --- |
-| **Frontend** | React 19, TypeScript, Vite, TanStack Router and Query, Zustand, React Hook Form + Zod, Tailwind CSS v4, Socket.IO, Vitest, deployed on Vercel |
-| **API** | NestJS 11, TypeScript, PostgreSQL with row-level security (multi-tenant), JWT auth and per-action permissions, background job queue and worker, rate limiting, audit log, Vitest + Supertest |
-| **AI service** | Python, FastAPI, Pydantic, an LLM orchestration layer with Anthropic Claude and Google Gemini, per-task model config with provider fallback, cost and latency tracking per call, structured JSON logging, pytest |
-| **Infra** | Docker, Docker Compose, Caddy, service-to-service JWT |
+- **AI-generated 3D models (VINCE Lab):** text-to-3D and image-to-3D generation through an async job pipeline. Results are copied to object storage as soon as they're ready and previewed in the browser with Three.js / model-viewer
+- **AI market radar:** a weekly cron pipeline that collects web search results, ranks and deduplicates them, then runs two Claude steps. The first extracts trend signals that must cite their sources. The second writes niche, packaging and sales recommendations from those signals only, and the output is validated against a schema
+- **Business core:** cost and pricing engine written as tested pure functions, server-generated PDF quotes that never expose cost or margin, an order calendar with a production queue, partner profit split and cash flow
+- **Integrations:** headless catalog API (CMS) consumed by a separate Next.js storefront, WhatsApp notifications, scheduled reminders with Vercel Cron
+- **Stack:** Next.js 16 (App Router, Server Actions), React 19, TypeScript, Tailwind CSS v4, Supabase (PostgreSQL, Auth, row-level security, Storage), Anthropic SDK, Zod, pdf-lib, Playwright, Vercel
 
-What I focus on here: keeping business rules in the API and using the LLM only to generate text, validating every model output against a schema, idempotent AI jobs with progress, token and cost tracking, and LGPD-compliant anonymous surveys.
+## What I build
+
+Experience designing and delivering production-grade systems like:
+
+- **Multi-service architectures:** React frontend, NestJS API and a Python FastAPI AI service, talking over service-to-service JWT and shipped with Docker and Caddy
+- **Multi-tenant backends:** PostgreSQL row-level security, per-action permissions, background job queues with workers, rate limiting, audit logs and LGPD-compliant data handling
+- **LLM services:** per-task model configuration with fallback between providers (Anthropic Claude and Google Gemini), schema-validated outputs, idempotent AI jobs with progress tracking, and logging of cost, tokens and latency per call
+- **Design principle:** business rules live in the application; the LLM generates content, and its output is always validated before use
 
 ## Tech stack
 
 - **Languages:** TypeScript, JavaScript, Python, Java, SQL
-- **Frontend:** React, Vite, Tailwind CSS, TanStack, Zustand, React Native (Expo), Vue
-- **Backend:** NestJS, Node.js, FastAPI, REST, SOAP, serverless
-- **Data:** PostgreSQL, MySQL
-- **AI / LLM:** Anthropic Claude API, Google Gemini API, prompt engineering, structured outputs, multi-provider fallback, LLM observability
-- **Tooling:** Docker, Git, Vercel, Vitest, pytest, Figma
+- **Frontend:** React, Next.js, Vite, Tailwind CSS, TanStack Router and Query, Zustand, Three.js, React Native (Expo), Vue
+- **Backend:** Node.js, NestJS, FastAPI, REST, SOAP, serverless
+- **Data:** PostgreSQL, Supabase, MySQL
+- **AI / LLM:** Anthropic Claude API, Google Gemini API, prompt engineering, structured outputs, multi-provider fallback, LLM pipelines, 3D generation APIs
+- **Tooling:** Docker, Git, Vercel, Vitest, pytest, Playwright, Figma
 
 ## Other projects
 
